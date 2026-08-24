@@ -1,51 +1,41 @@
 # YadeCode VPM Listing
 
-A [VPM](https://vcc.docs.vrchat.com/vpm/) package listing for Unity packages by
-tom-yade. Add it to the VRChat Creator Companion (VCC) or ALCOM to install the
-packages below and receive updates automatically.
+A VPM package listing by tom-yade. Add it to VCC / ALCOM to install the packages below.
 
-Listing URL: <https://tom-yade.github.io/vpm-repository/index.json>
+tom-yade の VPM パッケージリスティングです。VCC / ALCOM に追加すると、下記のパッケージを導入できます。
 
-## Add to VCC
+## Add to VCC / VCCへの追加
 
-**Option 1 — one click**
-Open the listing page and press **Add to VCC**:
+**Option 1** — Open the listing page and press **Add to VCC**:
 <https://tom-yade.github.io/vpm-repository/>
 
-**Option 2 — add the URL manually**
-In VCC, go to *Settings > Packages > Add Repository* and enter:
+**Option 2** — In VCC, go to *Settings > Packages > Add Repository* and enter:
 
 ```
 https://tom-yade.github.io/vpm-repository/index.json
 ```
 
-Once added, open your project's *Manage Project* view and add any of the packages
-listed below.
+Then add the package from your project's *Manage Project* view.
 
-## Packages
+---
 
-| Package | ID | Description |
-| --- | --- | --- |
-| [EditorOnly Switch](https://github.com/tom-yade/UnitySwitchEditor) | `jp.yadecode.editoronly-switch` | Adds a Hierarchy row toggle to switch a GameObject's tag between `EditorOnly` and `Untagged`, so you can see and manage EditorOnly objects at a glance. |
+**方法1** — リスティングページを開き **Add to VCC** を押します:
+<https://tom-yade.github.io/vpm-repository/>
 
-## How it works
+**方法2** — VCC の *Settings > Packages > Add Repository* に次の URL を追加します:
 
-- [`source.json`](source.json) lists the package repositories to include.
-- The [Build Repo Listing](.github/workflows/build-listing.yml) workflow scans each
-  repository's GitHub Releases for VPM packages, builds `index.json`, and publishes
-  it to GitHub Pages.
-- The workflow runs automatically when `source.json` changes on `main`, and can also
-  be triggered manually from the Actions tab.
+```
+https://tom-yade.github.io/vpm-repository/index.json
+```
 
-## Adding a new version
+追加後、プロジェクトの *Manage Project* からパッケージを追加します。
 
-Each package is released from its own repository. To publish a new version:
+## Packages / パッケージ
 
-1. Release the new version in the package repository (it must attach a VPM `.zip`
-   whose root contains `package.json`, plus the `package.json` file itself).
-2. Run the *Build Repo Listing* workflow here (or push any change to `source.json`)
-   to regenerate `index.json`.
+### [EditorOnly Switch](https://github.com/tom-yade/UnitySwitchEditor) — `jp.yadecode.editoronly-switch`
 
-## Credits
+Adds a toggle to each Hierarchy row to switch a GameObject's tag between `EditorOnly`
+and `Untagged`, so you can see and manage EditorOnly objects at a glance.
 
-Built from [vrchat-community/template-package-listing](https://github.com/vrchat-community/template-package-listing).
+Hierarchy の各行にトグルを追加し、GameObject のタグを `EditorOnly` ⇔ `Untagged` で
+切り替えます。どれが EditorOnly かを一目で把握・管理できます。
