@@ -1,43 +1,51 @@
-# VPM Package Listing Template
+# YadeCode VPM Listing
 
-Starter for making your own Package Listings, including automation for building and publishing them.
+A [VPM](https://vcc.docs.vrchat.com/vpm/) package listing for Unity packages by
+tom-yade. Add it to the VRChat Creator Companion (VCC) or ALCOM to install the
+packages below and receive updates automatically.
 
-Once you're all set up, you'll be able to update the [`source.json`](source.json) file, and generate a listing which works in the VPM for delivering updates for all the listed packages.
+Listing URL: <https://tom-yade.github.io/vpm-repository/index.json>
 
-## ▶ Getting Started
+## Add to VCC
 
-* Press [![Use This Template](https://user-images.githubusercontent.com/737888/185467681-e5fdb099-d99f-454b-8d9e-0760e5a6e588.png)](https://github.com/vrchat-community/template-package-listing/generate)
-to start a new GitHub project based on this template, and follow the directions there. 
-  * Choose a fitting repository name and description.
-  * Set the visibility to 'Public'. You can also choose 'Private' and change it later.
-  * You don't need to select 'Include all branches.'
-* Edit this project on GitHub in your web browser, or clone it repository locally using Git.
-  * If you're unfamiliar with Git and GitHub, [visit GitHub's documentation](https://docs.github.com/en/get-started/quickstart/).
-  
-## Setting up the Automation
+**Option 1 — one click**
+Open the listing page and press **Add to VCC**:
+<https://tom-yade.github.io/vpm-repository/>
 
-You'll need to edit some of the files in this template, starting with [`source.json`](source.json):
-- Fill out general information about your listing, such as the [`name`](source.json#L2), [`id`](source.json#L3), [`author`](source.json#L5), [`description`](source.json#L10), etc.
-- Make sure to update the ["url"](source.json#L4) field on line 4, replacing "vrchat-community" with your GitHub username, and "template-package-listing" with your repo name. This is the link that will be used to download your listing once it's published by GitHub. For example, the user "thupper" who made a repo called "thupper-listing" would update the url to "https://thupper.github.io/thupper-listing/index.json".
-- Update the "url" within ["infoLink"](source.json#L11) (on line 11) with the url of this new repo you've created.
-- If you'd like to include packages hosted on GitHub, specify them in [`githubRepos`](source.json#L16).
-- If you'd like to include packages hosted elsewhere as a `.zip` file, specify them in [`packages`](source.json#L19).
-  - You can safely remove either [`githubRepos`](source.json#L16) or [`packages`](source.json#L19) if you're not using them. 
-- Finally, go to the "Settings" page for your repo, then choose "Pages", and look for the heading "Build and deployment". Change the "Source" dropdown from "Deploy from a branch" to "GitHub Actions".
+**Option 2 — add the URL manually**
+In VCC, go to *Settings > Packages > Add Repository* and enter:
 
-## 📃 Rebuilding the Listing
+```
+https://tom-yade.github.io/vpm-repository/index.json
+```
 
-Whenever you make a change to the `main` branch, or when you trigger it manually, the 'Build Repo Listing' action will make a new index of all the releases available and publish them as a website hosted fore free on GitHub Pages. This listing can be used by the VPM to keep your package up to date, and the generated index page can serve as a simple landing page with info for your package. The URL for your package will be in the format https://username.github.io/repo-name.
+Once added, open your project's *Manage Project* view and add any of the packages
+listed below.
 
-## 🏠 Customizing the Landing Page
+## Packages
 
-The contents of the `Website` directory can be customized to change the appearance of the landing page. Most of the information will be automatically filled in with information from [`source.json`](source.json). Customizing the landing page by hand is not required.
+| Package | ID | Description |
+| --- | --- | --- |
+| [EditorOnly Switch](https://github.com/tom-yade/UnitySwitchEditor) | `jp.yadecode.editoronly-switch` | Adds a Hierarchy row toggle to switch a GameObject's tag between `EditorOnly` and `Untagged`, so you can see and manage EditorOnly objects at a glance. |
 
-## Technical Stuff
+## How it works
 
-You are welcome to make your own changes to the automation process to make it fit your needs, and you can create Pull Requests if you have some changes you think we should adopt. Here's some more info on the included automation:
+- [`source.json`](source.json) lists the package repositories to include.
+- The [Build Repo Listing](.github/workflows/build-listing.yml) workflow scans each
+  repository's GitHub Releases for VPM packages, builds `index.json`, and publishes
+  it to GitHub Pages.
+- The workflow runs automatically when `source.json` changes on `main`, and can also
+  be triggered manually from the Actions tab.
 
-### Build Listing
-[build-listing.yml](.github/workflows/build-listing.yml)
+## Adding a new version
 
-This is a composite action which builds a vpm-compatible [Repo Listing](https://vcc.docs.vrchat.com/vpm/repos) based on the items you've added to your [`source.json`](source.json) file. you've created. In order to find all your releases and combine them into a listing, it checks out [another repository](https://github.com/vrchat-community/package-list-action) which has a [Nuke](https://nuke.build/) project which includes the VPM core lib to have access to its types and methods. This project will be expanded to include more functionality in the future - for now, the action just calls its `BuildRepoListing` target, which calls `RebuildHomePage` when it completes. If you wanted to make an action that just rebuilds the home page, you could call that directly instead - just copy the existing call and replace the target names.
+Each package is released from its own repository. To publish a new version:
+
+1. Release the new version in the package repository (it must attach a VPM `.zip`
+   whose root contains `package.json`, plus the `package.json` file itself).
+2. Run the *Build Repo Listing* workflow here (or push any change to `source.json`)
+   to regenerate `index.json`.
+
+## Credits
+
+Built from [vrchat-community/template-package-listing](https://github.com/vrchat-community/template-package-listing).
