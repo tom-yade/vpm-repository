@@ -32,10 +32,12 @@ https://tom-yade.github.io/vpm-repository/index.json
 
 ## Packages / パッケージ
 
-### [EditorOnly Switch](https://github.com/tom-yade/UnitySwitchEditor) — `jp.yadecode.editoronly-switch`
+| Package | ID | Description |
+| --- | --- | --- |
+| [EditorOnly Switch](https://github.com/tom-yade/UnitySwitchEditor) | `jp.yadecode.editoronly-switch` | Adds a toggle to each Hierarchy row to switch a GameObject's tag between `EditorOnly` and `Untagged`, so you can see and manage EditorOnly objects at a glance. |
 
-Adds a toggle to each Hierarchy row to switch a GameObject's tag between `EditorOnly`
-and `Untagged`, so you can see and manage EditorOnly objects at a glance.
+---
 
-Hierarchy の各行にトグルを追加し、GameObject のタグを `EditorOnly` ⇔ `Untagged` で
-切り替えます。どれが EditorOnly かを一目で把握・管理できます。
+| パッケージ | ID | 説明 |
+| --- | --- | --- |
+| [EditorOnly Switch](https://github.com/tom-yade/UnitySwitchEditor) | `jp.yadecode.editoronly-switch` | Hierarchy の各行にトグルを追加し、GameObject のタグを `EditorOnly` ⇔ `Untagged` で切り替え。どれが EditorOnly かを一目で把握・管理できます。 |
